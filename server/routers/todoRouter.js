@@ -1,9 +1,10 @@
 import { pool } from '../helper/db.js'
+import { auth } from '../helper/auth.js'
 import { Router } from 'express'
 
 const router = Router()
 
-router.get('/', (req, res) => {
+router.get('/', (req, res, next) => {
   pool.query('SELECT * FROM tasks', (err, result) => {
     if(err) {
       return next(err)
@@ -12,7 +13,7 @@ router.get('/', (req, res) => {
   })
 })
 
-router.post('/', (req, res) => {
+router.post('/', auth, (req, res, next) => {
   const { task } = req.body
 
   if(!task) {
@@ -29,7 +30,7 @@ router.post('/', (req, res) => {
   )
 })
 
-router.delete('/:id', (req, res) => {
+router.delete('/:id', auth, (req, res, next) => {
   const { id } = req.params
 
   pool.query('DELETE FROM tasks WHERE id = $1',

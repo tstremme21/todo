@@ -5,6 +5,12 @@ create table tasks (
     description varchar(255) not null
 );
 
+create table accounts (
+    id serial primary key,
+    email varchar(50) not null unique,
+    password varchar(255) not null
+);
+
 insert into tasks (description) values
 ('Complete the project documentation'),
 ('Review the code changes'),

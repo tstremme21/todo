@@ -1,6 +1,15 @@
+drop table if exists tasks;
+drop table if exists accounts;
+
 create table tasks (
     id serial primary key,
     description varchar(255) not null
+);
+
+create table accounts (
+    id serial primary key,
+    email varchar(50) not null unique,
+    password varchar(255) not null
 );
 
 insert into tasks (description) values
