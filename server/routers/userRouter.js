@@ -1,12 +1,13 @@
-import { pool } from '../helper/db.js'
 import { Router } from 'express'
-import { hash, compare } from 'bcrypt'
-import jwt from 'jsonwebtoken'
-
-const { sign } = jwt
+import { signUp, signIn } from '../controllers/UserController.js'
 
 const router = Router()
 
+router.post('/signup', signUp)
+
+router.post('/signin', signIn)
+
+/*
 router.post('/signup', (req, res, next) => {
   const { user } = req.body
 
@@ -62,5 +63,6 @@ router.post('/signin', (req, res, next) => {
     })
   })
 })
+*/
 
 export default router

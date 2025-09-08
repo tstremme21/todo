@@ -2,16 +2,17 @@ import { expect } from "chai"
 import { initializeTestDb, insertTestUser, getToken } from "./helper/test.js"
 const url = "http://localhost:3001/"
 
-describe("Testing basic database functionality", () => {
+describe("Testing basic database functionality", function() {
   let token = null
   const testUser = { email: "foo@foo.com", password: "password123" }
-  before(() => {
-    initializeTestDb()
-    insertTestUser(testUser)
+
+  before(async function() {
+    await initializeTestDb()
+    await insertTestUser(testUser)
     token = getToken(testUser)
   })
 
-  it("should get all tasks", async() => {
+  it("should get all tasks", async function() {
     const response = await fetch(url)
     const data = await response.json()
     expect(response.status).to.equal(200)
@@ -19,7 +20,7 @@ describe("Testing basic database functionality", () => {
     expect(data[0]).to.include.all.keys(["id", "description"])
   })
 
-  it("should create a new task", async() => {
+  it("should create a new task", async function() {
     const newTask = { description: "Test task" }
     const response = await fetch(url, {
       method: "post",
@@ -35,7 +36,7 @@ describe("Testing basic database functionality", () => {
     expect(data.description).to.equal(newTask.description)
   })
 
-  it("should delete task", async() => {
+  it("should delete task", async function() {
     const response = await fetch(url+"9", {
       method: "delete",
       headers: { Authorization: token }
@@ -45,7 +46,7 @@ describe("Testing basic database functionality", () => {
     expect(data).to.include.all.keys("id")
   })
 
-  it("should not create a new task without description", async() => {
+  it("should not create a new task without description", async function() {
     const response = await fetch(url, {
       method: "post",
       headers: {
@@ -60,13 +61,13 @@ describe("Testing basic database functionality", () => {
   })
 })
 
-describe("Testing user management", () => {
+describe("Testing user management", function() {
   const user = { email: "foo2@test.com", password: "password123"}
-  before(() => {
-    insertTestUser(user)
+  before(async function() {
+    await insertTestUser(user)
   })
 
-  it("should sign up", async() => {
+  it("should sign up", async function() {
     const newUser = { email: "foo@test.com", password: "password123" }
 
     const response = await fetch(url + "user/signup", {
@@ -80,7 +81,7 @@ describe("Testing user management", () => {
     expect (data.email).to.equal(newUser.email)
   })
 
-  it("should log in", async() => {
+  it("should log in", async function() {
     const response = await fetch(url + "user/signin", {
       method: "post",
       headers: { "Content-Type": "application/json" },
